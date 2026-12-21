@@ -1,0 +1,11 @@
+### Greeting
+GET http://127.0.0.1:8088/?name=Java
+
+### Create
+POST http://127.0.0.1:8088/todos
+Content-Type: application/json
+
+{"title":"Learn Spring Boot"}
+
+### List
+GET http://127.0.0.1:8088/todos
