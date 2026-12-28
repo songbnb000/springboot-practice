@@ -18,6 +18,8 @@
         <result column="price" property="price"></result>
     </resultMap>
     <!-- TODO: findAll 的 select -->
-    <select id="findAll" resultMap="bookMap"></select>
+    <select id="findAll" resultMap="bookMap">
+--         select * from book
+    </select>
 
 </mapper>

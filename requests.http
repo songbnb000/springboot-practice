@@ -1,96 +1,76 @@
-### Greeting
-GET http://127.0.0.1:8088/?name=Java
+### ============================================================
+### Book 分层练习 Ex1~Ex9 测试请求
+### 建议按顺序执行：先 Ex3 造数据，再测查询/更新/删除/分页
+### ============================================================
 
-### Create
-POST http://127.0.0.1:8088/todos
-Content-Type: application/json
-
-{"title":"Learn Spring Boot"}
-
-### List
-GET http://127.0.0.1:8088/todos
-
-### ================= Lab1 用户 CRUD =================
-
-### 创建用户
-POST http://127.0.0.1:8088/lab/users
-Content-Type: application/json
-
-{"name":"Tom","age":18,"email":"tom@x.com"}
-
-### 用户列表
-GET http://127.0.0.1:8088/lab/users
-
-### 查询单个用户
-GET http://127.0.0.1:8088/lab/users/1
-
-### 更新姓名
-PUT http://127.0.0.1:8088/lab/users/1/name
-Content-Type: application/json
-
-{"name":"Tom2"}
-
-### 删除用户
-DELETE http://127.0.0.1:8088/lab/users/1
-
-### ================= Lab2 动态查询 =================
-
-GET http://127.0.0.1:8088/lab/users/search?name=T
-
-GET http://127.0.0.1:8088/lab/users/search?age=18
-
-GET http://127.0.0.1:8088/lab/users/search?name=T&age=18
-
-### ================= Lab3 批量插入 =================
-
-POST http://127.0.0.1:8088/lab/users/batch
-Content-Type: application/json
-
-[{"name":"A","age":20,"email":"a@x.com"},{"name":"B","age":21,"email":"b@x.com"}]
-
-### ================= Lab4 分页 =================
-
-GET http://127.0.0.1:8088/lab/users/page?page=1&size=2
-
-GET http://127.0.0.1:8088/lab/users/page?page=2&size=2
-
-### ================= Book 分层练习 Ex1~Ex9 =================
-
-### Ex1 查询列表
-GET http://127.0.0.1:8088/ex1/books
-
-### Ex2 按 id 查询
-GET http://127.0.0.1:8088/ex2/books/1
-
-### Ex3 新增图书（主键回填）
+### Ex3 新增图书（先造几条数据，注意观察返回的 id 是否被回填）
 POST http://127.0.0.1:8088/ex3/books
 Content-Type: application/json
 
-{"title":"Java","author":"Tom","price":59.9}
+{"title":"Java 编程思想","author":"Bruce Eckel","price":108.0}
 
-### Ex4 删除图书
-DELETE http://127.0.0.1:8088/ex4/books/1
+### Ex3 新增图书（第二条）
+POST http://127.0.0.1:8088/ex3/books
+Content-Type: application/json
 
-### Ex5 分页查询
+{"title":"Spring Boot 实战","author":"Craig Walls","price":79.5}
+
+### Ex3 新增图书（第三条）
+POST http://127.0.0.1:8088/ex3/books
+Content-Type: application/json
+
+{"title":"MySQL 必知必会","author":"Ben Forta","price":49.9}
+
+### Ex1 查询列表（带分页参数，page=1 size=20）
+GET http://127.0.0.1:8088/ex1/books?page=1&size=20
+
+### Ex1 查询列表（不带参数，使用默认值 page=1 size=20）
+GET http://127.0.0.1:8088/ex1/books
+
+### Ex2 按 id 查询（存在的 id）
+GET http://127.0.0.1:8088/ex2/books/1
+
+### Ex2 按 id 查询（不存在的 id，应返回 404）
+GET http://127.0.0.1:8088/ex2/books/999
+
+### Ex5 分页查询（第 1 页，每页 2 条）
 GET http://127.0.0.1:8088/ex5/books/page?page=1&size=2
 
+### Ex5 分页查询（第 2 页，每页 2 条）
 GET http://127.0.0.1:8088/ex5/books/page?page=2&size=2
 
-### Ex6 动态条件查询
+### Ex6 动态条件查询（按标题模糊）
 GET http://127.0.0.1:8088/ex6/books/search?title=Java
 
+### Ex6 动态条件查询（按作者精确）
 GET http://127.0.0.1:8088/ex6/books/search?author=Tom
 
-GET http://127.0.0.1:8088/ex6/books/search?minPrice=10&maxPrice=50
+### Ex6 动态条件查询（按价格区间）
+GET http://127.0.0.1:8088/ex6/books/search?minPrice=50&maxPrice=120
 
-### Ex7 更新价格
+### Ex6 动态条件查询（不带任何条件，返回全部）
+GET http://127.0.0.1:8088/ex6/books/search
+
+### Ex7 更新价格（存在的 id）
 PUT http://127.0.0.1:8088/ex7/books/1/price
+Content-Type: application/json
+
+{"price":99.9}
+
+### Ex7 更新价格（不存在的 id，应返回 404）
+PUT http://127.0.0.1:8088/ex7/books/999/price
 Content-Type: application/json
 
 {"price":88.8}
 
-### Ex8 批量删除
-DELETE http://127.0.0.1:8088/ex8/books/batch?ids=1,2,3
-
 ### Ex9 统计总数
 GET http://127.0.0.1:8088/ex9/books/count
+
+### Ex4 删除图书（存在的 id）
+DELETE http://127.0.0.1:8088/ex4/books/3
+
+### Ex4 删除图书（不存在的 id，应返回 404）
+DELETE http://127.0.0.1:8088/ex4/books/999
+
+### Ex8 批量删除
+DELETE http://127.0.0.1:8088/ex8/books/batch?ids=1,2
