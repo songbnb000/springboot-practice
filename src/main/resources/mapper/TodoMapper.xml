@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.practice.mapper.TodoMapper">
+
+<!--    <resultMap id="todoMap" type="com.example.practice.Todo">-->
+<!--        <id property="id" column="id"/>-->
+<!--        <result property="title" column="title"/>-->
+<!--    </resultMap>-->
+
+<!--    <select id="findAll" resultMap="todoMap">-->
+<!--        SELECT id, title FROM todo ORDER BY id-->
+<!--    </select>-->
+
+<!--    <select id="findById" resultMap="todoMap">-->
+<!--        SELECT id, title FROM todo WHERE id = #{id}-->
+<!--    </select>-->
+
+<!--    <insert id="insert" useGeneratedKeys="true" keyProperty="todo.id" keyColumn="id">-->
+<!--        INSERT INTO todo (title) VALUES (#{todo.title})-->
+<!--    </insert>-->
+
+<!--    <delete id="deleteById">-->
+<!--        DELETE FROM todo WHERE id = #{id}-->
+<!--    </delete>-->
+    <resultMap id="todoMap" type="com.example.practice.Todo">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="todoMap">
+        SELECT id, title FROM todo ORDER BY id
+    </select>
+
+    <select id="findById" resultMap="todoMap">
+        SELECT id, title FROM todo WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="todo.id" keyColumn="id">
+        INSERT INTO todo (title) VALUES (#{todo.title})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM todo WHERE id = #{id}
+    </delete>
+
+
+
+</mapper>

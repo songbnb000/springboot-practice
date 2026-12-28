@@ -9,3 +9,88 @@ Content-Type: application/json
 
 ### List
 GET http://127.0.0.1:8088/todos
+
+### ================= Lab1 用户 CRUD =================
+
+### 创建用户
+POST http://127.0.0.1:8088/lab/users
+Content-Type: application/json
+
+{"name":"Tom","age":18,"email":"tom@x.com"}
+
+### 用户列表
+GET http://127.0.0.1:8088/lab/users
+
+### 查询单个用户
+GET http://127.0.0.1:8088/lab/users/1
+
+### 更新姓名
+PUT http://127.0.0.1:8088/lab/users/1/name
+Content-Type: application/json
+
+{"name":"Tom2"}
+
+### 删除用户
+DELETE http://127.0.0.1:8088/lab/users/1
+
+### ================= Lab2 动态查询 =================
+
+GET http://127.0.0.1:8088/lab/users/search?name=T
+
+GET http://127.0.0.1:8088/lab/users/search?age=18
+
+GET http://127.0.0.1:8088/lab/users/search?name=T&age=18
+
+### ================= Lab3 批量插入 =================
+
+POST http://127.0.0.1:8088/lab/users/batch
+Content-Type: application/json
+
+[{"name":"A","age":20,"email":"a@x.com"},{"name":"B","age":21,"email":"b@x.com"}]
+
+### ================= Lab4 分页 =================
+
+GET http://127.0.0.1:8088/lab/users/page?page=1&size=2
+
+GET http://127.0.0.1:8088/lab/users/page?page=2&size=2
+
+### ================= Book 分层练习 Ex1~Ex9 =================
+
+### Ex1 查询列表
+GET http://127.0.0.1:8088/ex1/books
+
+### Ex2 按 id 查询
+GET http://127.0.0.1:8088/ex2/books/1
+
+### Ex3 新增图书（主键回填）
+POST http://127.0.0.1:8088/ex3/books
+Content-Type: application/json
+
+{"title":"Java","author":"Tom","price":59.9}
+
+### Ex4 删除图书
+DELETE http://127.0.0.1:8088/ex4/books/1
+
+### Ex5 分页查询
+GET http://127.0.0.1:8088/ex5/books/page?page=1&size=2
+
+GET http://127.0.0.1:8088/ex5/books/page?page=2&size=2
+
+### Ex6 动态条件查询
+GET http://127.0.0.1:8088/ex6/books/search?title=Java
+
+GET http://127.0.0.1:8088/ex6/books/search?author=Tom
+
+GET http://127.0.0.1:8088/ex6/books/search?minPrice=10&maxPrice=50
+
+### Ex7 更新价格
+PUT http://127.0.0.1:8088/ex7/books/1/price
+Content-Type: application/json
+
+{"price":88.8}
+
+### Ex8 批量删除
+DELETE http://127.0.0.1:8088/ex8/books/batch?ids=1,2,3
+
+### Ex9 统计总数
+GET http://127.0.0.1:8088/ex9/books/count
