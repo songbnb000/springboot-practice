@@ -16,9 +16,14 @@ import com.example.practice.book.mapper.Ex1Mapper;
 public class Ex1Service {
 
     // TODO: 声明 Ex1Mapper 字段 + 构造器注入
+    private final Ex1Mapper ex1Mapper;
 
-    public List<Book> list() {
+    public Ex1Service(Ex1Mapper ex1Mapper){
+        this.ex1Mapper = ex1Mapper;
+    }
+    public List<Book> list(int page, int size) {
+        int offset = page * size;
         // TODO: 委托 mapper
-        return null;
+        return ex1Mapper.findAll();
     }
 }

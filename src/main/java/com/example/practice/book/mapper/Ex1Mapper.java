@@ -17,4 +17,5 @@ import com.example.practice.book.entity.Book;
 @Mapper
 public interface Ex1Mapper {
     // TODO: 声明 findAll 方法
+    List<Book> findAll();
 }
