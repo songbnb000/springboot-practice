@@ -16,4 +16,5 @@ import com.example.practice.book.entity.Book;
 @Mapper
 public interface Ex2Mapper {
     // TODO: 声明 findById 方法
+    public Book findById(@Param("id") Long id);
 }

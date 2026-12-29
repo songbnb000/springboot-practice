@@ -13,9 +13,13 @@ import com.example.practice.book.mapper.Ex2Mapper;
 public class Ex2Service {
 
     // TODO: 注入 Ex2Mapper
+    private final Ex2Mapper ex2Mapper;
 
-    public Book get(long id) {
+    public Ex2Service(Ex2Mapper ex2Mapper){
+        this.ex2Mapper = ex2Mapper;
+    }
+    public Book findById(long id) {
         // TODO: 委托 mapper
-        return null;
+        return ex2Mapper.findById(id);
     }
 }

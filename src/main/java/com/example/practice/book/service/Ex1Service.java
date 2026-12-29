@@ -22,8 +22,8 @@ public class Ex1Service {
         this.ex1Mapper = ex1Mapper;
     }
     public List<Book> getList(int page, int size) {
-        int offset = page * size;
+        int offset = (page - 1) * size;
         // TODO: 委托 mapper
-        return ex1Mapper.findAll(page, offset);
+        return ex1Mapper.findAll(offset, size);
     }
 }

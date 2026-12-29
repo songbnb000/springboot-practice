@@ -19,7 +19,7 @@
     </resultMap>
     <!-- TODO: findAll 的 select -->
     <select id="findAll" resultMap="bookMap">
---         select * from book
+        select * from book order by id limit  #{size}, offset #{offset};
     </select>
 
 </mapper>
